@@ -71,9 +71,10 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 48px;
-  background: rgba(10,10,15,0.8);
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 48px 18px;
+  background: rgba(10,10,15,0.85);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -945,10 +946,10 @@ canvas { max-width: 100%; border-radius: var(--radius-sm); }
 }
 
 @media (max-width: 768px) {
-  nav { padding: 12px 18px; }
+  nav { padding: calc(34px + env(safe-area-inset-top, 0px)) 18px 14px; }
   .logo { font-size: 1.3rem; }
   .nav-pill { padding: 5px 12px; font-size: 0.75rem; }
-  .hero { padding: 90px 16px 50px; min-height: auto; }
+  .hero { padding: calc(135px + env(safe-area-inset-top, 0px)) 16px 50px; min-height: auto; }
   .hero-glow, .hero-glow2 { opacity: 0.3; width: 300px; height: 300px; }
   .badge { font-size: 0.7rem; padding: 5px 12px; margin-bottom: 20px; text-align: center; }
   h1 { font-size: clamp(1.6rem, 7vw, 2.4rem); }
@@ -988,7 +989,7 @@ canvas { max-width: 100%; border-radius: var(--radius-sm); }
 }
 
 @media (max-width: 480px) {
-  nav { padding: 10px 14px; }
+  nav { padding: calc(38px + env(safe-area-inset-top, 0px)) 16px 14px; }
   .nav-pill { display: none; } /* Hide extra badge on very small screens to give full width to logo */
   .modal-overlay { padding: 6px; }
   .modal-body { padding: 14px 14px 20px; }
