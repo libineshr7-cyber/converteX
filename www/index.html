@@ -2705,6 +2705,20 @@ if ('serviceWorker' in navigator) {
     }).catch(err => console.log('SW failed', err));
   });
 }
+
+// ── LIVE OVER-THE-AIR (OTA) UPDATER NOTIFY ──
+if (window.Capacitor && window.Capacitor.isNativePlatform()) {
+  window.addEventListener('DOMContentLoaded', async () => {
+    try {
+      if (window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorUpdater) {
+        await window.Capacitor.Plugins.CapacitorUpdater.notifyAppReady();
+        console.log("Capacitor OTA Updater ready!");
+      }
+    } catch (e) {
+      console.warn("OTA Updater init", e);
+    }
+  });
+}
 </script>
 </body>
 </html>
