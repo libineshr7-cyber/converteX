@@ -1185,7 +1185,7 @@ canvas { max-width: 100%; border-radius: var(--radius-sm); }
 <script>
 // ─── PDF.JS INIT ───
 if (typeof pdfjsLib !== 'undefined') {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = (window.location.protocol === 'file:') ? './offline_assets/pdf.worker.min.js' : 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = './offline_assets/pdf.worker.min.js';
 }
 const { jsPDF } = window.jspdf || { jsPDF: null };
 if (!window.jspdf) console.error("jsPDF failed to load");
@@ -2273,16 +2273,15 @@ async function doLockPdf() {
     const ab = await readFile(currentFiles[0]);
     setProgress(50);
     
-    // Import encryption library dynamically from esm.sh which automatically polyfills for the browser
-    const { encryptPDF } = await import('https://esm.sh/@pdfsmaller/pdf-encrypt-lite');
+    // Encrypt PDF locally using local PDFLib
+    const pdfDoc = await PDFLib.PDFDocument.load(ab);
+    pdfDoc.encrypt({
+      userPassword: pass,
+      ownerPassword: pass + '_owner',
+      permissions: { printing: 'highResolution', modifying: false }
+    });
     
-    // Encrypt the original PDF bytes
-    const encryptedPdfBytes = await encryptPDF(
-      new Uint8Array(ab),
-      pass,
-      pass + '_owner_' + Date.now()
-    );
-    
+    const encryptedPdfBytes = await pdfDoc.save();
     setProgress(100);
     const blob = new Blob([encryptedPdfBytes], { type: 'application/pdf' });
     showOutput();
@@ -2299,19 +2298,13 @@ async function doUnlockPdf() {
   setStatus('Decrypting PDF...'); setProgress(20);
   try {
     const ab = await readFile(currentFiles[0]);
-    let decryptedPdfBytes;
+    let pdfDoc;
     try {
-      const { decryptPDF } = await import('https://esm.sh/@pdfsmaller/pdf-decrypt-lite');
-      decryptedPdfBytes = await decryptPDF(new Uint8Array(ab), pass);
+      pdfDoc = await PDFLib.PDFDocument.load(ab, { password: pass });
     } catch(err) {
-      if (err.message && (err.message.includes('password') || err.message.includes('Password') || err.message.includes('encrypt') || err.message.includes('decrypt') || err.message.includes('Invalid') || err.message.includes('security'))) {
-        return setStatus('❌ Incorrect password. Please try again.', 'error');
-      }
-      throw err;
+      return setStatus('❌ Incorrect password or invalid PDF.', 'error');
     }
     setProgress(70);
-    // Passing the unlocked bytes through pdf-lib to ensure it's normalized 
-    const pdfDoc = await PDFLib.PDFDocument.load(decryptedPdfBytes);
     const pdfBytes = await pdfDoc.save();
     setProgress(100);
     const blob = new Blob([pdfBytes], { type: 'application/pdf' });
@@ -2680,13 +2673,17 @@ async function itcDownloadAllZip() {
 // ── OCR SCAN ──
 async function doOcrScan() {
   if (!currentFiles[0]) return setStatus('Please add an image.', 'error');
-  if (typeof Tesseract === 'undefined') return setStatus('OCR library not loaded yet. Try again in a moment or check network.', 'error');
+  if (typeof Tesseract === 'undefined') return setStatus('OCR library not loaded yet.', 'error');
   setStatus('Analyzing text... This may take a moment.'); setProgress(20);
   try {
     const dataUrl = await readFileAsDataURL(currentFiles[0]);
-    const { data: { text } } = await Tesseract.recognize(dataUrl, 'eng', { logger: m => {
-      if (m.status === 'recognizing text') setProgress(20 + (m.progress * 80));
-    }});
+    const { data: { text } } = await Tesseract.recognize(dataUrl, 'eng', {
+      workerPath: './offline_assets/worker.min.js',
+      corePath: './offline_assets/tesseract-core.wasm.js',
+      logger: m => {
+        if (m.status === 'recognizing text') setProgress(20 + (m.progress * 80));
+      }
+    });
     setProgress(100); showOutput();
     document.getElementById('ocr-result').value = text;
     document.getElementById('dl-btn').onclick = () => {
