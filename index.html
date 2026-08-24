@@ -371,19 +371,19 @@ section { position: relative; z-index: 1; }
   inset: 0;
   background: rgba(0,0,0,0.85);
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   z-index: 200;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 24px;
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
+  transition: opacity 0.25s ease;
 }
 
 .modal-overlay.active {
+  display: flex;
   opacity: 1;
-  pointer-events: all;
 }
 
 .modal {
@@ -1180,42 +1180,42 @@ canvas { max-width: 100%; border-radius: var(--radius-sm); }
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACT & DETAILS -->
 <section id="contact">
   <div class="contact-section">
-    <div class="section-label">📬 Get In Touch</div>
-    <h2 class="section-title" style="margin-bottom:10px">Contact Us</h2>
-    <p class="section-desc" style="margin-bottom:40px">Have a question, found a bug, or want to suggest a new tool? We'd love to hear from you — reach out anytime.</p>
+    <div class="section-label">🌐 Official Web & Details</div>
+    <h2 class="section-title" style="margin-bottom:10px">ConvertX Web App</h2>
+    <p class="section-desc" style="margin-bottom:40px">Access ConvertX online anytime or visit our official live web platform below.</p>
 
     <div class="contact-cards">
 
       <div class="contact-card">
-        <div class="cc-icon" style="background:rgba(255,94,58,0.12);color:#ff5e3a">💬</div>
-        <div class="cc-title">User Queries</div>
-        <div class="cc-desc">Facing an issue with a tool? Something not working as expected? Drop us a message and we'll help you out.</div>
-        <a class="cc-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=gamearenax2026@gmail.com&su=ConvertX%20Query" target="_blank">Send Query →</a>
+        <div class="cc-icon" style="background:rgba(255,94,58,0.12);color:#ff5e3a">🌐</div>
+        <div class="cc-title">Official Web App</div>
+        <div class="cc-desc">Run ConvertX directly in any browser with zero installation needed.</div>
+        <a class="cc-btn" href="https://convertex.onrender.com" target="_blank">Visit Web App →</a>
       </div>
 
       <div class="contact-card" style="--cc-glow:rgba(58,255,210,0.08)">
         <div class="cc-icon" style="background:rgba(58,255,210,0.12);color:#3affd2">🛠️</div>
-        <div class="cc-title">Tool Suggestions</div>
-        <div class="cc-desc">Know a conversion or PDF tool that should be here? Suggest it and we might add it in the next update!</div>
-        <a class="cc-btn" style="background:rgba(58,255,210,0.15);color:#3affd2;border-color:rgba(58,255,210,0.3)" href="https://mail.google.com/mail/?view=cm&fs=1&to=gamearenax2026@gmail.com&su=ConvertX%20Tool%20Suggestion" target="_blank">Suggest a Tool →</a>
+        <div class="cc-title">Tool Toolbox</div>
+        <div class="cc-desc">17+ high performance conversion, PDF editing, and image optimization tools.</div>
+        <a class="cc-btn" style="background:rgba(58,255,210,0.15);color:#3affd2;border-color:rgba(58,255,210,0.3)" href="https://convertex.onrender.com" target="_blank">Explore Tools →</a>
       </div>
 
       <div class="contact-card" style="--cc-glow:rgba(168,85,247,0.08)">
-        <div class="cc-icon" style="background:rgba(168,85,247,0.12);color:#a855f7">🐛</div>
-        <div class="cc-title">Report a Bug</div>
-        <div class="cc-desc">Found something broken? Please let us know with details of your browser and the file type you were using.</div>
-        <a class="cc-btn" style="background:rgba(168,85,247,0.15);color:#a855f7;border-color:rgba(168,85,247,0.3)" href="https://mail.google.com/mail/?view=cm&fs=1&to=gamearenax2026@gmail.com&su=ConvertX%20Bug%20Report" target="_blank">Report Bug →</a>
+        <div class="cc-icon" style="background:rgba(168,85,247,0.12);color:#a855f7">🔒</div>
+        <div class="cc-title">Zero-Upload Privacy</div>
+        <div class="cc-desc">All files process 100% client-side in your browser cache. Zero files leave your device.</div>
+        <a class="cc-btn" style="background:rgba(168,85,247,0.15);color:#a855f7;border-color:rgba(168,85,247,0.3)" href="https://convertex.onrender.com" target="_blank">Learn More →</a>
       </div>
 
     </div>
 
     <div class="contact-email-row">
-      <span>📧</span>
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gamearenax2026@gmail.com" target="_blank">gamearenax2026@gmail.com</a>
-      <span style="color:var(--muted);font-size:0.8rem">— We typically reply within 24 hours</span>
+      <span>🌐</span>
+      <a href="https://convertex.onrender.com" target="_blank">https://convertex.onrender.com</a>
+      <span style="color:var(--muted);font-size:0.8rem">— Official Live Platform</span>
     </div>
   </div>
 </section>
@@ -1224,7 +1224,7 @@ canvas { max-width: 100%; border-radius: var(--radius-sm); }
 <footer>
   <div class="footer-logo">Convert<span>X</span></div>
   <p style="margin-bottom:6px">Every tool runs 100% in your browser. <strong style="color:var(--teal)">Zero uploads. Zero database. Always free.</strong></p>
-  <p style="font-size:0.78rem;color:var(--muted)">© 2026 ConvertX · Made with ❤️ · <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gamearenax2026@gmail.com" target="_blank" style="color:var(--accent);text-decoration:none">gamearenax2026@gmail.com</a></p>
+  <p style="font-size:0.78rem;color:var(--muted)">© 2026 ConvertX · <a href="https://convertex.onrender.com" target="_blank" style="color:var(--accent);text-decoration:none">convertex.onrender.com</a></p>
 </footer>
 
 <!-- ══════════════════════════════════════════════ MODAL ══════════════════════════════════════════════ -->
@@ -1251,20 +1251,45 @@ let currentFiles = [];
 
 function openTool(id) {
   currentFiles = [];
+  if (typeof currentProcessedBlobs !== 'undefined') currentProcessedBlobs = [];
   const overlay = document.getElementById('modal-overlay');
   const title = document.getElementById('modal-title');
   const body = document.getElementById('modal-body');
   const tools = getTools();
   const t = tools[id];
   if (!t) return;
+
+  body.innerHTML = '';
   title.textContent = t.title;
   body.innerHTML = t.html();
+  
+  overlay.style.display = 'flex';
+  void overlay.offsetWidth;
   overlay.classList.add('active');
-  t.init && t.init();
+  document.body.style.overflow = 'hidden';
+  
+  try {
+    t.init && t.init();
+  } catch(e) {
+    console.error("Tool init error:", e);
+  }
 }
 
 function closeModal() {
-  document.getElementById('modal-overlay').classList.remove('active');
+  currentFiles = [];
+  if (typeof currentProcessedBlobs !== 'undefined') currentProcessedBlobs = [];
+  const overlay = document.getElementById('modal-overlay');
+  if (overlay) {
+    overlay.classList.remove('active');
+    setTimeout(() => {
+      if (!overlay.classList.contains('active')) {
+        overlay.style.display = 'none';
+        const body = document.getElementById('modal-body');
+        if (body) body.innerHTML = '';
+      }
+    }, 250);
+  }
+  document.body.style.overflow = '';
 }
 
 function handleOverlayClick(e) {
