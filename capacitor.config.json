@@ -1,0 +1,8 @@
+{
+  "appId": "com.convertx.app",
+  "appName": "ConvertX",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

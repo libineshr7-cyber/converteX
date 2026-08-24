@@ -1,0 +1,20 @@
+{
+  "name": "convertx",
+  "version": "1.0.0",
+  "description": "Free. Private. Powerful conversion tools.",
+  "main": "index.html",
+  "scripts": {
+    "build": "node -e \"const fs = require('fs'); fs.mkdirSync('www', { recursive: true }); fs.copyFileSync('index.html', 'www/index.html'); fs.copyFileSync('manifest.json', 'www/manifest.json'); fs.copyFileSync('sw.js', 'www/sw.js'); fs.cpSync('offline_assets', 'www/offline_assets', { recursive: true });\" && npx cap copy android",
+    "open:android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.1",
+    "@capacitor/cli": "^7.0.1",
+    "@capacitor/core": "^7.0.1",
+    "@capacitor/filesystem": "^7.1.8",
+    "@capacitor/share": "^7.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5"
+  }
+}
