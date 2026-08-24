@@ -883,10 +883,66 @@ footer .footer-logo span { color: var(--accent); }
 
 canvas { max-width: 100%; border-radius: var(--radius-sm); }
 
-.pdf-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
-.preview-thumb { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
-.preview-thumb canvas { display: block; width: 100% !important; height: auto !important; }
-.preview-page-num { font-size: 0.7rem; text-align: center; color: var(--muted); padding: 4px; }
+/* ─── UPDATE BANNER STYLES ─── */
+.update-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  background: rgba(18, 18, 26, 0.95);
+  border: 1px solid rgba(58, 255, 210, 0.4);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(58, 255, 210, 0.2);
+  backdrop-filter: blur(16px);
+  border-radius: 16px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 440px;
+  width: calc(100% - 32px);
+  transform: translateY(140%);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+.update-banner.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.ub-content { display: flex; align-items: center; gap: 12px; flex: 1; }
+.ub-icon { font-size: 1.5rem; }
+.ub-text { display: flex; flex-direction: column; font-size: 0.85rem; line-height: 1.3; }
+.ub-text strong { color: var(--teal); font-weight: 600; }
+.ub-text span { color: var(--muted); font-size: 0.78rem; }
+.ub-actions { display: flex; align-items: center; gap: 8px; }
+
+.ub-btn-update {
+  background: var(--teal);
+  color: #000;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.ub-btn-update:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 12px rgba(58, 255, 210, 0.4);
+}
+
+.ub-btn-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px;
+}
 
 @media (max-width: 768px) {
   nav { padding: 12px 18px; }
@@ -2701,7 +2757,59 @@ if ('serviceWorker' in navigator) {
       console.log('SW registered!', reg);
     }).catch(err => console.log('SW failed', err));
   });
+// ─── IN-APP UPDATE CHECKER ───
+const CURRENT_APP_VERSION = "1.0.0";
+let remoteUpdateUrl = "https://github.com/libineshr7-cyber/converteX";
+
+async function checkForAppUpdates() {
+  try {
+    const remoteManifestUrl = 'https://raw.githubusercontent.com/libineshr7-cyber/converteX/main/manifest.json?t=' + Date.now();
+    const res = await fetch(remoteManifestUrl);
+    if (res.ok) {
+      const data = await res.json();
+      if (data.version && isNewerVersion(CURRENT_APP_VERSION, data.version)) {
+        if (data.download_url) remoteUpdateUrl = data.download_url;
+        showUpdateBanner(data.version);
+      }
+    }
+  } catch (e) {
+    console.log("Update check skipped (offline mode)", e);
+  }
 }
+
+function isNewerVersion(current, remote) {
+  const cParts = current.split('.').map(Number);
+  const rParts = remote.split('.').map(Number);
+  for (let i = 0; i < Math.max(cParts.length, rParts.length); i++) {
+    const c = cParts[i] || 0;
+    const r = rParts[i] || 0;
+    if (r > c) return true;
+    if (r < c) return false;
+  }
+  return false;
+}
+
+function showUpdateBanner(version) {
+  const banner = document.getElementById('update-banner');
+  const versionEl = document.getElementById('ub-version');
+  if (versionEl) versionEl.textContent = 'v' + version;
+  if (banner) banner.classList.add('visible');
+}
+
+function dismissUpdateBanner() {
+  const banner = document.getElementById('update-banner');
+  if (banner) banner.classList.remove('visible');
+}
+
+function applyAppUpdate() {
+  if (window.Capacitor && window.Capacitor.isNativePlatform()) {
+    window.open(remoteUpdateUrl, '_system');
+  } else {
+    window.location.reload();
+  }
+}
+
+setTimeout(checkForAppUpdates, 2500);
 
 // ── LIVE OVER-THE-AIR (OTA) UPDATER NOTIFY ──
 if (window.Capacitor && window.Capacitor.isNativePlatform()) {
@@ -2717,5 +2825,21 @@ if (window.Capacitor && window.Capacitor.isNativePlatform()) {
   });
 }
 </script>
+
+<!-- UPDATE BANNER CARD -->
+<div id="update-banner" class="update-banner">
+  <div class="ub-content">
+    <span class="ub-icon">🚀</span>
+    <div class="ub-text">
+      <strong>New Update Available (<span id="ub-version">v1.0.1</span>)!</strong>
+      <span>A new version of ConvertX is ready with improvements.</span>
+    </div>
+  </div>
+  <div class="ub-actions">
+    <button class="ub-btn-update" onclick="applyAppUpdate()">Update Now</button>
+    <button class="ub-btn-close" onclick="dismissUpdateBanner()">✕</button>
+  </div>
+</div>
+
 </body>
 </html>

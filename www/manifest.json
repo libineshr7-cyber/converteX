@@ -1,6 +1,8 @@
 {
   "name": "ConvertX",
   "short_name": "ConvertX",
+  "version": "1.0.0",
+  "download_url": "https://github.com/libineshr7-cyber/converteX",
   "description": "Free. Private. Powerful conversion tools.",
   "start_url": "./index.html",
   "display": "standalone",
